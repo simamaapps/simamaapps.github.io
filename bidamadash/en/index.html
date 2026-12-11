@@ -92,9 +92,9 @@
           <p class="meta">Android / Free (with ads, no in-app purchases)</p>
         </div>
       </div>
-      <div class="phone">
-        <img class="screen" src="../img/en/hero.jpg" alt="The marble startling people on a residential street" width="540" height="1104">
-        <img class="frame" src="../img/phone.png" alt="" width="873" height="1600">
+      <div class="pv">
+        <video src="../video/pv-en.mp4" poster="../img/en/pv.jpg" width="608" height="1080" aria-label="BIDAMA DASH gameplay video" muted loop playsinline preload="metadata"></video>
+        <button class="pv-sound" type="button" data-on="🔊 Sound on" data-off="🔇 Mute" hidden>🔊 Sound on</button>
       </div>
     </div>
   </section>
@@ -236,5 +236,21 @@
 </footer>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "02e5aab1bbf64302afbf8366664e365f"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+(function () {
+  var v = document.querySelector(".pv video"), b = document.querySelector(".pv-sound");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.controls = true; return; }
+  var label = function () { b.textContent = v.muted ? b.dataset.on : b.dataset.off; };
+  b.hidden = false;
+  b.addEventListener("click", function () {
+    v.muted = !v.muted;
+    if (!v.muted) v.currentTime = 0;
+    v.play();
+  });
+  v.addEventListener("volumechange", label);
+  var p = v.play();
+  if (p) p.catch(function () { v.controls = true; });
+})();
+</script>
 </body>
 </html>
