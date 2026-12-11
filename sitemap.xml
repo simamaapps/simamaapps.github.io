@@ -26,6 +26,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://simamaapps.github.io/coresalvo/"/>
   </url>
   <url>
+    <loc>https://simamaapps.github.io/bidamadash/jp/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://simamaapps.github.io/bidamadash/jp/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://simamaapps.github.io/bidamadash/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://simamaapps.github.io/bidamadash/"/>
+  </url>
+  <url>
+    <loc>https://simamaapps.github.io/bidamadash/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://simamaapps.github.io/bidamadash/jp/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://simamaapps.github.io/bidamadash/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://simamaapps.github.io/bidamadash/"/>
+  </url>
+  <url>
     <loc>https://simamaapps.github.io/</loc>
   </url>
 </urlset>
