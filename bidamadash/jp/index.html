@@ -28,8 +28,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=20261215">
 
 <script type="application/ld+json">
 {
@@ -67,126 +67,107 @@
   }
 }
 </script>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+<div class="sky" aria-hidden="true"><i class="day"></i><i class="eve"></i><i class="night"></i></div>
 
 <header class="site-header">
-  <div class="wrap">
-    <a class="site-name" href="https://simamaapps.github.io/">Simama Apps</a>
-    <nav class="lang-nav" aria-label="言語">
-      <a href="./" aria-current="true" hreflang="ja">日本語</a>
-      <a href="../en/" hreflang="en">English</a>
-    </nav>
-  </div>
+  <a class="site-name" href="https://simamaapps.github.io/">Simama Apps</a>
+  <nav class="lang-nav" aria-label="言語"><a href="./" aria-current="true" hreflang="ja">日本語</a><a href="../en/" hreflang="en">English</a></nav>
 </header>
 
 <main>
   <section class="hero">
-    <div class="wrap">
-      <div>
-        <img class="hero-logo" src="../img/jp/logo.png" alt="ビー玉DASH - MARBLE TOWN RUSH" width="720" height="286">
-        <h1>転がって、ぶつかって、<br>町を駆け抜ける。</h1>
-        <p class="lead">ビー玉DASH（ビーダマダッシュ）は、ビー玉になって町を駆け抜ける3Dゲームです。コースを転がって窓から町へ飛び出したら、人や車、ゴミ箱に当てて加速。止まるまで、どこまで行けるかに挑戦します。</p>
-        <div class="get">
-          <span class="soon">Google Play で近日公開</span>
-          <p class="meta">Android ／ 無料（広告あり・課金なし）</p>
-        </div>
+    <div class="towns" aria-hidden="true">
+      <i class="t-bamboo-gate"></i><i class="t-chinatown-night"></i><i class="t-cherry"></i><i class="t-ohashi-dusk"></i><i class="t-ruins-temple-night"></i>
+    </div>
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <img class="logo" src="../img/jp/logo.webp" alt="ビー玉DASH - MARBLE TOWN RUSH" width="1000" height="397">
+        <h1 class="pop-text"><span>ビー玉になって、</span><span class="yellow">町を大暴走！</span></h1>
+        <p class="lead">人や車に当てて加速、坂道で弾んで大ジャンプ！</p>
+        <p class="far"><span class="sr">止まるまで、どこまで行ける？</span><small aria-hidden="true">止まるまで、</small><span class="go" aria-hidden="true"><i style="--n:0">ど</i><i style="--n:1">こ</i><i style="--n:2">ま</i><i style="--n:3">で</i><i style="--n:4">行</i><i style="--n:5">け</i><i style="--n:6">る</i><i style="--n:7">？</i></span></p>
+        <div class="get"><span class="soon">Google Play で近日公開</span><span class="meta">Android／無料<br>（広告あり・課金なし）</span></div>
       </div>
-      <div class="pv">
-        <video src="../video/pv-jp.mp4" poster="../img/jp/pv.jpg" width="608" height="1080" aria-label="ビー玉DASH の紹介動画" muted loop playsinline preload="metadata"></video>
-        <button class="pv-sound" type="button" data-on="🔊 音を出す" data-off="🔇 音を消す" hidden>🔊 音を出す</button>
+      <div class="hero-play">
+        <div class="pv">
+          <video src="../video/pv-jp.mp4" poster="../img/jp/shot/pv.jpg" width="608" height="1080" aria-label="ビー玉DASH の紹介動画" muted loop playsinline preload="metadata"></video>
+          <button class="pv-sound" type="button" data-on="🔊 音を出す" data-off="🔇 音を消す" hidden>🔊 音を出す</button>
+        </div>
+        <div class="face f1" data-pop><b>うわーっ！</b><img src="../img/face/man.webp" alt=""></div>
+        <div class="face f2" data-pop><b>ニャッ！？</b><img src="../img/face/cat.webp" alt=""></div>
+        <div class="face f3" data-pop><b>ひゃあ！</b><img src="../img/face/woman_1.webp" alt=""></div>
       </div>
     </div>
   </section>
 
-  <section class="block">
-    <div class="wrap">
-      <img class="key-visual" src="../img/jp/key.jpg" alt="ビー玉に驚く町の人や動物たち" width="1600" height="800" loading="lazy">
-    </div>
-  </section>
+  <div class="ticker" aria-hidden="true"><div>
+    <span>うわーっ！</span><span>ニャッ！？</span><span>なんじゃこりゃ！</span><span>ワンワン！？</span><span>ピィッ！？</span><span>ビー玉！？</span><span>フギャー！</span><span>ウキッ！？</span><span>えぇっ！？</span><span>ケロッ！？</span>
+    <span>うわーっ！</span><span>ニャッ！？</span><span>なんじゃこりゃ！</span><span>ワンワン！？</span><span>ピィッ！？</span><span>ビー玉！？</span><span>フギャー！</span><span>ウキッ！？</span><span>えぇっ！？</span><span>ケロッ！？</span>
+  </div></div>
 
   <section class="block" id="how-to-play">
     <div class="wrap">
-      <h2>遊び方</h2>
+      <h2 class="pop-text">遊び方はカンタン！</h2>
       <ol class="steps">
-        <li class="card">
-          <span class="num">1</span>
-          <h3>発射して町へ</h3>
-          <p>発射ボタンでコースを転がり、窓から町へ飛び出します。走っている間は、左右にドラッグして進む向きを変えます。空中では上下に引くと、少し浮いたり早く落ちたりできます。</p>
-        </li>
-        <li class="card">
-          <span class="num">2</span>
-          <h3>当てて加速</h3>
-          <p>人・車・動物・ゴミ箱などに当てると加速します。当てる物で加速の強さが違います。当てるほど加速は少しずつ弱くなります。</p>
-        </li>
-        <li class="card">
-          <span class="num">3</span>
-          <h3>止まるまで走る</h3>
-          <p>ビー玉が止まったらゲームオーバー。進んだ距離と、町を驚かせた分が点数になります。</p>
-        </li>
+        <li class="c-aqua" data-pop><span class="num">1</span><h3>発射！</h3><p>コースを転がって、窓から町へ飛び出します。左右にドラッグしてビー玉を操作しよう。</p></li>
+        <li class="c-orange" data-pop><span class="num">2</span><h3>当てる！</h3><p>人・車・動物・ゴミ箱に当てると加速！当たる物で、加速の強さが違います！</p></li>
+        <li class="c-yellow" data-pop><span class="num">3</span><h3>止まるな！</h3><p>止まったらゲームオーバー。進んだ距離と、驚かせた分が点数に！</p></li>
       </ol>
     </div>
   </section>
 
-  <section class="block" id="features">
+  <section class="block big" id="features">
     <div class="wrap">
-      <h2>特徴</h2>
-      <div class="features">
-        <article class="feature card">
-          <div class="media"><img src="../img/jp/feature-speed.jpg" alt="ビー玉が時速170kmで車に当たる瞬間" width="540" height="960" loading="lazy"></div>
-          <div class="body">
-            <h3>当てるたびに超加速</h3>
-            <p>人や車、ゴミ箱に当てると、ビー玉が一気に加速。止まる前に次の獲物へ突っ込んで、どこまでも速く走れます。</p>
-          </div>
-        </article>
-        <article class="feature card">
-          <div class="media"><img src="../img/jp/feature-float.jpg" alt="坂道の町で、屋根より高く浮かぶビー玉" width="540" height="960" loading="lazy"></div>
-          <div class="body">
-            <h3>ふわ〜っと大ジャンプ</h3>
-            <p>勢いよくぶつかると、空へ跳ね上がります。坂道で弾めば、さらに高く。空中で上に引くと、屋根の上をふわ〜っと飛べます。</p>
-          </div>
-        </article>
-        <article class="feature card">
-          <div class="media"><img src="../img/jp/feature-combo.jpg" alt="驚いた犬の顔と、6コンボの表示" width="540" height="960" loading="lazy"></div>
-          <div class="body">
-            <h3>驚かせてコンボ</h3>
-            <p>人や動物、車に当てると、びっくりした声が飛び出します。4秒以内に次を驚かせるとコンボになって、点数が伸びます。</p>
-          </div>
-        </article>
-        <article class="feature card">
-          <div class="media"><img src="../img/jp/feature-manhole.jpg" alt="地下を抜けて「加速リセット！」と出た画面" width="540" height="960" loading="lazy"></div>
-          <div class="body">
-            <h3>マンホールで加速リセット！</h3>
-            <p>加速は、当てるほど少しずつ弱くなります。低く転がってマンホールに入れば、地下を抜けて、加速の強さが元どおりに。</p>
-          </div>
-        </article>
-        <article class="feature card">
-          <div class="media"><img src="../img/jp/feature-stages.jpg" alt="6つのステージの画面" width="540" height="960" loading="lazy"></div>
-          <div class="body">
-            <h3>24のステージ</h3>
-            <p>住宅街、中華街、密林の遺跡、チューリップ畑、ウユニ塩湖……。湯けむりで吹き上げられたり、水の上を跳ねたり、町ごとのしかけも。大橋を渡ると1周して、ボーナスがもらえます。</p>
-          </div>
-        </article>
-        <article class="feature card">
-          <div class="media"><img src="../img/jp/feature-neon.jpg" alt="夜のネオン街を走る画面" width="540" height="960" loading="lazy"></div>
-          <div class="body">
-            <h3>昼から夜へ</h3>
-            <p>長く走るほど、町は昼から夕方、そして夜へ。窓やちょうちん、ネオンに灯りがともります。</p>
-          </div>
-        </article>
-        <article class="feature card">
-          <div class="media"><img src="../img/jp/feature-collection.jpg" alt="ビー玉コレクションの画面" width="540" height="960" loading="lazy"></div>
-          <div class="body">
-            <h3>17個のビー玉を集めよう</h3>
-            <p>条件を満たすと、新しいビー玉が手に入ります。ビー玉ごとに性能と特技が違うので、「ビー玉」ボタンからお気に入りを選んで走れます。</p>
-          </div>
-        </article>
-        <article class="feature card">
-          <div class="media"><img src="../img/jp/feature-best.jpg" alt="あなたのベスト10の画面" width="540" height="1212" loading="lazy"></div>
-          <div class="body">
-            <h3>あなたのベスト10</h3>
-            <p>点数、飛距離、到達ステージなどを、お使いのスマホの中に10件まで残します。1件ずつでも、まとめてでも消せます。</p>
-          </div>
+      <article class="row">
+        <div class="shot tilt-l" data-pop><img src="../img/jp/shot/feature-speed.jpg" alt="ビー玉が時速170kmで車に当たる瞬間" width="540" height="960" loading="lazy">
+          <div class="face a1" data-pop><b>ビー玉！？</b><img src="../img/face/man_3.webp" alt=""></div></div>
+        <div class="say"><h2 class="pop-text"><span>当てるたびに</span><span class="yellow xl">超加速！</span></h2>
+          <p>車のフロントガラスに突っ込めば、一気に時速170km。止まる前に次のターゲットへ！</p></div>
+      </article>
+      <article class="row rev">
+        <div class="shot tilt-r" data-pop><img src="../img/jp/shot/feature-float.jpg" alt="坂道の町で、屋根より高く浮かぶビー玉" width="540" height="960" loading="lazy">
+          <div class="face a2" data-pop><b>ピィッ！？</b><img src="../img/face/blue_bird.webp" alt=""></div></div>
+        <div class="say"><h2 class="pop-text"><span>屋根より高く</span><span class="aqua xl">ふわ〜っ</span></h2>
+          <p>勢いよくぶつかると、空へ大ジャンプ。坂道で弾めばもっと高く。空中で上に引けば、ふわ〜っと飛べる！</p></div>
+      </article>
+      <article class="row">
+        <div class="shot tilt-l" data-pop><img src="../img/jp/shot/feature-combo.jpg" alt="驚いた犬の顔と、6コンボの表示" width="540" height="960" loading="lazy">
+          <div class="face a3" data-pop><b>ブヒッ！？</b><img src="../img/face/boar.webp" alt=""></div></div>
+        <div class="say"><h2 class="pop-text"><span>みんなびっくり</span><span class="orange xl">コンボ！</span></h2>
+          <p>4秒以内に次を驚かせると、コンボで点数アップ！</p>
+          <div class="crowd"><img data-pop src="../img/face/woman_2.webp" alt=""><img data-pop src="../img/face/fox.webp" alt=""><img data-pop src="../img/face/man_2.webp" alt=""><img data-pop src="../img/face/rabbit.webp" alt=""><img data-pop src="../img/face/brown_dog.webp" alt=""><img data-pop src="../img/face/red_parrot.webp" alt=""><img data-pop src="../img/face/monkey.webp" alt=""><img data-pop src="../img/face/woman_3.webp" alt=""><img data-pop src="../img/face/green_frog.webp" alt=""><img data-pop src="../img/face/deer.webp" alt=""></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block stages">
+    <h2 class="pop-text center"><span class="yellow xl">24</span>のステージを駆け抜けろ！</h2>
+    <div class="strip" tabindex="0" aria-label="ステージの画像">
+      <figure class="t-bamboo-gate"><figcaption>竹林と庭園</figcaption></figure>
+      <figure class="t-cherry"><figcaption>桜並木</figcaption></figure>
+      <figure class="t-europe-fountain"><figcaption>異国の街並み</figcaption></figure>
+      <figure class="t-ruins-gate"><figcaption>密林の遺跡</figcaption></figure>
+      <figure class="t-ohashi-dusk"><figcaption>大橋</figcaption></figure>
+      <figure class="t-chinatown-night"><figcaption>中華街</figcaption></figure>
+    </div>
+    <p class="note wrap">ほかにも、雪の温泉街、チューリップ畑、ウユニ塩湖、ネオン街……。<br>走るほど、町は昼から夕方、夜へ。大橋を渡ると1周してボーナス！</p>
+  </section>
+
+  <section class="block more">
+    <div class="wrap">
+      <h2 class="pop-text">まだまだあるよ！</h2>
+      <div class="grid">
+        <article class="card c-orange" data-pop><img src="../img/jp/shot/feature-manhole.jpg" alt="「加速リセット！」と出た画面" width="540" height="960" loading="lazy"><div><h3>マンホールで加速リセット！</h3><p>加速は当てるほど弱くなります。低く転がってマンホールへ入れば、地下を抜けて元どおり！</p></div></article>
+        <article class="card c-aqua" data-pop><img class="whole" src="../img/jp/shot/marbles.webp" alt="ビー玉コレクションの画面" loading="lazy"><div><h3>17個のビー玉を集めよう</h3><p>条件を満たすと新しいビー玉をゲット。性能も特技も、ひとつずつ違います。</p></div></article>
+        <article class="card c-yellow" data-pop><img src="../img/jp/shot/feature-best.jpg" alt="あなたのベスト10の画面" width="540" height="1212" loading="lazy"><div><h3>あなたのベスト10</h3><p>点数や飛距離の記録を、スマホの中に10件まで残せます。</p></div></article>
+        <article class="card secret" data-pop><span class="q" aria-hidden="true">？</span><div><h3>隠しルート、発見！？</h3><p>町のどこかに、ふつうに走っていたら気づかない道があるかも…？</p></div></article>
+        <article class="card share" data-pop>
+          <div class="share-say"><h3 class="pop-text"><span>結果をシェアして</span><span class="yellow xl">自慢しよう！</span></h3><p>走り終わったら、結果の画像をそのままシェア。友だちの記録を超えられるかな？</p></div>
+          <div class="share-pic"><img class="shot-share" src="../img/jp/shot/share.webp" alt="シェアされる結果の画像。14,589点、飛距離8,239m" loading="lazy">
+            <div class="face s1" data-pop><b>すごっ！</b><img src="../img/face/woman_2.webp" alt=""></div>
+            <div class="face s2" data-pop><b>ウキッ！？</b><img src="../img/face/monkey.webp" alt=""></div></div>
         </article>
       </div>
     </div>
@@ -194,70 +175,34 @@
 
   <section class="block faq" id="faq">
     <div class="wrap">
-      <h2>よくある質問</h2>
+      <h2 class="pop-text">よくある質問</h2>
       <div class="faq-list">
-        <div class="faq-item card">
-          <h3>無料で遊べますか？</h3>
-          <p>はい、無料で遊べます。画面に広告が表示されますが、課金や会員登録はありません。</p>
-        </div>
-        <div class="faq-item card">
-          <h3>ランキングは世界中の人と競うものですか？</h3>
-          <p>いいえ。「あなたのベスト10」は、お使いのスマホの中だけに保存される自分の記録です。</p>
-        </div>
-        <div class="faq-item card">
-          <h3>視点は変えられますか？</h3>
-          <p>はい。一時停止の画面で、三人称と一人称を切り替えられます。</p>
-        </div>
-        <div class="faq-item card">
-          <h3>何語に対応していますか？</h3>
-          <p>日本語と英語です。スマホの言語が日本語なら日本語、それ以外は英語になります。</p>
-        </div>
-        <div class="faq-item card">
-          <h3>iPhone でも遊べますか？</h3>
-          <p>Android 版を準備しています。</p>
-        </div>
+        <details open><summary>無料で遊べますか？</summary><p>はい、無料で遊べます。画面に広告が表示されますが、課金や会員登録はありません。</p></details>
+        <details><summary>ランキングは世界中の人と競うものですか？</summary><p>いいえ。「あなたのベスト10」は、お使いのスマホの中だけに保存される自分の記録です。</p></details>
+        <details><summary>視点は変えられますか？</summary><p>はい。一時停止の画面で、三人称と一人称を切り替えられます。</p></details>
+        <details><summary>何語に対応していますか？</summary><p>日本語と英語です。スマホの言語が日本語なら日本語、それ以外は英語になります。</p></details>
+        <details><summary>iPhone でも遊べますか？</summary><p>Android 版を準備しています。</p></details>
       </div>
     </div>
   </section>
 
-  <section class="block cta">
+  <section class="cta">
     <div class="wrap">
-      <h2>まもなく公開</h2>
-      <p>ビー玉で駆け抜ける町を、お楽しみに。</p>
+      <img class="logo" src="../img/jp/logo.webp" alt="ビー玉DASH" width="1000" height="397" loading="lazy">
+      <p class="pop-text">もうすぐ、町へ飛び出すよ！</p>
       <span class="soon">Google Play で近日公開</span>
     </div>
+    <div class="city" aria-hidden="true"><img class="cl" src="../img/chara_l.webp" alt=""><img class="cr" src="../img/chara_r.webp" alt=""></div>
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <span>&copy; 2026 Simama Apps</span>
-    <nav class="footer-links">
-      <a href="https://simamaapps.github.io/coreflux/jp/">Core Flux</a>
-      <a href="https://simamaapps.github.io/coresalvo/jp/">Core Salvo</a>
-      <a href="https://x.com/simamaapps" rel="me noopener" target="_blank">X（@simamaapps）</a>
-      <a href="https://www.youtube.com/@simamaapps" rel="me noopener" target="_blank">YouTube</a>
-      <a href="https://simamaapps.github.io/#ja">プライバシーポリシー</a>
-    </nav>
-  </div>
-</footer>
+<footer class="site-footer"><div class="wrap">
+  <span>&copy; 2026 Simama Apps</span>
+  <nav><a href="https://simamaapps.github.io/coreflux/jp/">Core Flux</a><a href="https://simamaapps.github.io/coresalvo/jp/">Core Salvo</a><a href="https://x.com/simamaapps" rel="me noopener" target="_blank">X（@simamaapps）</a><a href="https://www.youtube.com/@simamaapps" rel="me noopener" target="_blank">YouTube</a><a href="https://simamaapps.github.io/#ja">プライバシーポリシー</a></nav>
+</div></footer>
 
+<button class="roller" type="button" aria-label="ビー玉を弾ませる"><span class="yell" hidden><b></b><img alt=""></span><img class="ball" src="../img/marble.webp" alt=""></button>
+<script src="../js/main.js?v=20261215"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "02e5aab1bbf64302afbf8366664e365f"}'></script><!-- End Cloudflare Web Analytics -->
-<script>
-(function () {
-  var v = document.querySelector(".pv video"), b = document.querySelector(".pv-sound");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.controls = true; return; }
-  var label = function () { b.textContent = v.muted ? b.dataset.on : b.dataset.off; };
-  b.hidden = false;
-  b.addEventListener("click", function () {
-    v.muted = !v.muted;
-    if (!v.muted) v.currentTime = 0;
-    v.play();
-  });
-  v.addEventListener("volumechange", label);
-  var p = v.play();
-  if (p) p.catch(function () { v.controls = true; });
-})();
-</script>
 </body>
 </html>
