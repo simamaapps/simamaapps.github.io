@@ -18,84 +18,109 @@
 }
 </script>
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; line-height: 1.8; max-width: 720px; margin: 0 auto; padding: 24px 20px 60px; color: #222; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; line-height: 1.8; margin: 0; padding: 0 20px 60px; color: #222; }
+  body > * { max-width: 720px; margin-inline: auto; }
   h1 { font-size: 1.5rem; border-bottom: 2px solid #333; padding-bottom: 8px; }
   h2 { font-size: 1.15rem; margin-top: 2em; }
   .updated { color: #666; font-size: 0.9rem; margin-bottom: 2em; }
   .lang-nav { font-size: 0.95rem; }
   hr { margin: 3em 0; border: none; border-top: 1px solid #ccc; }
   a { color: #1a5fb4; }
-  /* アプリの紹介（2026-11-17、アプリが2つになったので） */
-  .site-title { font-size: 1.1rem; font-weight: 700; margin: 0 0 16px; }
-  .apps-head { font-size: 1.15rem; margin: 0 0 12px; border: none; padding: 0; }
-  .apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 2em; }
-  .app-card { border: 1px solid #ddd; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+  /* アプリの紹介（2026-12-15、看板の絵を大きく見せるカードに） */
+  .top { max-width: 1040px; padding: 28px 0 20px; }
+  .site-title { display: flex; align-items: center; gap: 12px; font-size: 1.5rem; font-weight: 800; margin: 0 0 22px; line-height: 1.2; }
+  .site-title img { width: 44px; height: 44px; border-radius: 11px; }
+  .apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+  .app-card { position: relative; display: flex; flex-direction: column; background: #fff; border-radius: 22px; overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(20, 24, 43, .08), 0 10px 30px rgba(20, 24, 43, .12); transition: transform .25s ease, box-shadow .25s ease; }
+  .app-card:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgba(20, 24, 43, .08), 0 18px 40px rgba(20, 24, 43, .2); }
+  .app-art { display: block; overflow: hidden; background: #000; aspect-ratio: 1024 / 500; }
+  .app-art img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .app-card:hover .app-art img { transform: scale(1.04); }
+  .app-body { display: flex; flex-direction: column; gap: 10px; padding: 20px 24px 24px; flex: 1; }
   .app-top { display: flex; align-items: center; gap: 14px; }
-  .app-top img { width: 64px; height: 64px; border-radius: 14px; flex: none; }
-  .app-name { font-size: 1.1rem; font-weight: 700; margin: 0; line-height: 1.3; }
-  .app-kind { color: #666; font-size: 0.85rem; margin: 0; line-height: 1.4; }
-  .app-desc { margin: 0; font-size: 0.92rem; line-height: 1.6; }
-  .app-desc[lang="en"] { color: #555; }
-  .app-links { display: flex; gap: 8px; margin-top: auto; padding-top: 4px; }
-  .app-links a { flex: 1; text-align: center; text-decoration: none; border: 1px solid #1a5fb4; border-radius: 999px; padding: 6px 10px; font-size: 0.9rem;
-    transition: background-color 0.25s ease, color 0.25s ease; }
-  .app-links a:hover, .app-links a:focus-visible { background: #1a5fb4; color: #fff; }
-  @media (prefers-reduced-motion: reduce) { .app-links a { transition: none; } }
-  @media (max-width: 560px) { .apps { grid-template-columns: minmax(0, 1fr); } }
+  .app-top img { width: 60px; height: 60px; border-radius: 14px; flex: none; }
+  .app-card .app-name { font-size: 1.3rem; font-weight: 800; margin: 0; line-height: 1.3; }
+  .app-kind { color: #5c6072; font-size: .85rem; margin: 0; line-height: 1.5; }
+  .app-desc { margin: 0; font-size: 1rem; line-height: 1.65; text-wrap: pretty; }
+  .app-desc[lang="ja"] { word-break: auto-phrase; }
+  .app-desc[lang="en"] { color: #5c6072; font-size: .92rem; }
+  .app-links { display: flex; gap: 10px; margin-top: auto; padding-top: 8px; }
+  .app-links a { flex: 1; text-align: center; text-decoration: none; font-weight: 700; color: #14182b; background: var(--c); border-radius: 999px; padding: 9px 12px; transition: filter .2s ease; }
+  .app-links a:hover { filter: brightness(.92); }
+  .top a:focus-visible { outline: 3px solid #1a5fb4; outline-offset: 3px; }
+  .new { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  .new .app-art { aspect-ratio: auto; min-height: 310px; }
+  .new .app-body { justify-content: center; }
+  .new .app-links { margin-top: 0; }
+  .soon { align-self: flex-start; margin: 0; background: #14182b; color: #ffd92e; font-size: .82rem; font-weight: 700; line-height: 1.4; border-radius: 999px; padding: 5px 14px; }
+  @media (max-width: 820px) { .new { display: flex; } .new .app-art { aspect-ratio: 2 / 1; min-height: 0; } }
+  @media (max-width: 620px) { .apps { grid-template-columns: minmax(0, 1fr); gap: 22px; } .app-body { padding: 18px 18px 20px; } }
+  @media (prefers-reduced-motion: reduce) { .top * { transition: none !important; } .app-card:hover, .app-card:hover .app-art img { transform: none; } }
 </style>
 </head>
 <body>
 
-<p class="site-title">Simama Apps</p>
-
-<h2 class="apps-head">アプリ / Apps</h2>
+<header class="top">
+<p class="site-title"><img src="favicon-192.png" alt="" width="44" height="44">Simama Apps</p>
 <div class="apps">
-  <div class="app-card">
-    <div class="app-top">
-      <img src="coreflux/img/icon.png" alt="" width="64" height="64">
-      <div>
-        <p class="app-name">Core Flux</p>
-        <p class="app-kind">パズル / Puzzle ・ Android</p>
+  <article class="app-card new" style="--c: #ffd92e">
+    <a class="app-art" href="bidamadash/" tabindex="-1" aria-hidden="true"><img src="img/app-bidamadash.webp" alt="" width="1300" height="650"></a>
+    <div class="app-body">
+      <p class="soon">近日公開 / Coming soon</p>
+      <div class="app-top">
+        <img src="bidamadash/img/icon.png" alt="" width="60" height="60">
+        <div>
+          <h2 class="app-name">ビー玉DASH<br>BIDAMA DASH</h2>
+          <p class="app-kind">3Dアクション / 3D Action ・ Android</p>
+        </div>
+      </div>
+      <p class="app-desc" lang="ja">ビー玉になって町を駆け抜ける。</p>
+      <p class="app-desc" lang="en">Race through town as a marble.</p>
+      <div class="app-links">
+        <a href="bidamadash/jp/" hreflang="ja">日本語</a>
+        <a href="bidamadash/en/" hreflang="en">English</a>
       </div>
     </div>
-    <p class="app-desc" lang="ja">同じ色をつなげて消す、自分のペースで考える脳トレパズル。</p>
-    <p class="app-desc" lang="en">Clear connected same-color blocks in this calm brain-teaser puzzle.</p>
-    <div class="app-links">
-      <a href="coreflux/jp/" hreflang="ja">日本語</a>
-      <a href="coreflux/en/" hreflang="en">English</a>
-    </div>
-  </div>
-  <div class="app-card">
-    <div class="app-top">
-      <img src="coresalvo/img/icon.png" alt="" width="64" height="64">
-      <div>
-        <p class="app-name">Core Salvo</p>
-        <p class="app-kind">箱庭ブロック崩し / 3D Brick Breaker ・ Android</p>
+  </article>
+  <article class="app-card" style="--c: #f0c04a">
+    <a class="app-art" href="coreflux/" tabindex="-1" aria-hidden="true"><img src="img/app-coreflux.webp" alt="" width="1024" height="500"></a>
+    <div class="app-body">
+      <div class="app-top">
+        <img src="coreflux/img/icon.png" alt="" width="60" height="60">
+        <div>
+          <h2 class="app-name">Core Flux</h2>
+          <p class="app-kind">パズル / Puzzle ・ Android</p>
+        </div>
+      </div>
+      <p class="app-desc" lang="ja">同じ色をつなげて消す、自分のペースで考える脳トレパズル。</p>
+      <p class="app-desc" lang="en">Clear connected same-color blocks in this calm brain-teaser puzzle.</p>
+      <div class="app-links">
+        <a href="coreflux/jp/" hreflang="ja">日本語</a>
+        <a href="coreflux/en/" hreflang="en">English</a>
       </div>
     </div>
-    <p class="app-desc" lang="ja">コアから球を撃って、手のひらサイズの3Dの箱庭を崩す。</p>
-    <p class="app-desc" lang="en">Fire from the core and break apart tiny 3D dioramas.</p>
-    <div class="app-links">
-      <a href="coresalvo/jp/" hreflang="ja">日本語</a>
-      <a href="coresalvo/en/" hreflang="en">English</a>
-    </div>
-  </div>
-  <div class="app-card">
-    <div class="app-top">
-      <img src="bidamadash/img/icon.png" alt="" width="64" height="64">
-      <div>
-        <p class="app-name">BIDAMA DASH</p>
-        <p class="app-kind">3Dアクション / 3D Action ・ Android</p>
+  </article>
+  <article class="app-card" style="--c: #f5b3d6">
+    <a class="app-art" href="coresalvo/" tabindex="-1" aria-hidden="true"><img src="img/app-coresalvo.webp" alt="" width="1024" height="500"></a>
+    <div class="app-body">
+      <div class="app-top">
+        <img src="coresalvo/img/icon.png" alt="" width="60" height="60">
+        <div>
+          <h2 class="app-name">Core Salvo</h2>
+          <p class="app-kind">箱庭ブロック崩し / 3D Brick Breaker ・ Android</p>
+        </div>
+      </div>
+      <p class="app-desc" lang="ja">コアから球を撃って、手のひらサイズの3Dの箱庭を崩す。</p>
+      <p class="app-desc" lang="en">Fire from the core and break apart tiny 3D dioramas.</p>
+      <div class="app-links">
+        <a href="coresalvo/jp/" hreflang="ja">日本語</a>
+        <a href="coresalvo/en/" hreflang="en">English</a>
       </div>
     </div>
-    <p class="app-desc" lang="ja">ビー玉になって町を駆け抜ける。（近日公開）</p>
-    <p class="app-desc" lang="en">Race through town as a marble. (Coming soon)</p>
-    <div class="app-links">
-      <a href="bidamadash/jp/" hreflang="ja">日本語</a>
-      <a href="bidamadash/en/" hreflang="en">English</a>
-    </div>
-  </div>
+  </article>
 </div>
+</header>
 
 <p class="lang-nav">プライバシーポリシー / Privacy Policy: <a href="#ja">日本語</a> ／ <a href="#en">English</a></p>
 
