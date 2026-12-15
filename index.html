@@ -28,7 +28,11 @@
   a { color: #1a5fb4; }
   /* アプリの紹介（2026-12-15、看板の絵を大きく見せるカードに） */
   .top { max-width: 1040px; padding: 28px 0 20px; }
-  .site-title { display: flex; align-items: center; gap: 12px; font-size: 1.5rem; font-weight: 800; margin: 0 0 22px; line-height: 1.2; }
+  .site-title { display: flex; align-items: center; gap: 12px; font-size: 1.5rem; font-weight: 800; margin: 0; line-height: 1.2; }
+  .top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; margin-bottom: 22px; }
+  .policy-nav { display: flex; gap: 8px; font-size: .88rem; line-height: 1.4; }
+  .policy-nav a { color: #14182b; text-decoration: none; border: 1px solid #b9bdcc; border-radius: 999px; padding: 6px 14px; transition: background-color .2s ease; }
+  .policy-nav a:hover { background: #eef0f6; }
   .site-title img { width: 44px; height: 44px; border-radius: 11px; }
   .apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
   .app-card { position: relative; display: flex; flex-direction: column; background: #fff; border-radius: 22px; overflow: hidden;
@@ -62,7 +66,10 @@
 <body>
 
 <header class="top">
-<p class="site-title"><img src="favicon-192.png" alt="" width="44" height="44">Simama Apps</p>
+<div class="top-bar">
+  <p class="site-title"><img src="favicon-192.png" alt="" width="44" height="44">Simama Apps</p>
+  <nav class="policy-nav"><a href="#ja" hreflang="ja">プライバシーポリシー</a><a href="#en" hreflang="en" lang="en">Privacy Policy</a></nav>
+</div>
 <div class="apps">
   <article class="app-card new" style="--c: #ffd92e">
     <a class="app-art" href="bidamadash/" tabindex="-1" aria-hidden="true"><img src="img/app-bidamadash.webp" alt="" width="1300" height="650"></a>
