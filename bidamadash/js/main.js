@@ -36,16 +36,27 @@
     pops.forEach(function (e) { seen.observe(e); });
   }
 
+  // 24ステージは、見えた時に1枚目から順にぱぱぱっと出す
+  var stages = document.querySelector(".stage-grid");
+  [].forEach.call(stages.children, function (f, i) { f.style.setProperty("--n", i); });
+  if (still || !("IntersectionObserver" in window)) stages.classList.add("in");
+  else new IntersectionObserver(function (list, o) {
+    if (list.some(function (i) { return i.isIntersecting; })) { stages.classList.add("in"); o.disconnect(); }
+  }, { threshold: .25 }).observe(stages);
+
   // ビー玉を押すと弾んで、だれかが驚く
   var yell = roller.querySelector(".yell");
-  var who = [["man", "うわーっ！"], ["cat", "フギャー！"], ["brown_dog", "ワンワン！？"], ["flamingo", "バサバサッ！"], ["woman_2", "えぇっ！？"], ["deer", "ピャッ！？"], ["black_cat", "にゃにごと！？"], ["monkey", "バナナじゃない！"]], at = 0;
+  var who = [["man", "うわーっ！"], ["cat", "フギャー！"], ["brown_dog", "ワンワン！？"], ["president", "こ、これは会議だ！"], ["flamingo", "バサバサッ！"], ["woman_2", "えぇっ！？"], ["deer", "ピャッ！？"], ["black_cat", "にゃにごと！？"], ["monkey", "バナナじゃない！"]], at = 0;
   // 英語のページの声は、ゲームの英語と同じ
-  if (root.lang === "en") ["Whoaaa!", "Hiss!", "Woof?!", "Flap flap!", "Huh?!", "Eeek?!", "Mew-what?!", "Not a banana!"].forEach(function (s, i) { who[i][1] = s; });
+  if (root.lang === "en") ["Whoaaa!", "Hiss!", "Woof?!", "Th-This is a business meeting!", "Flap flap!", "Huh?!", "Eeek?!", "Mew-what?!", "Not a banana!"].forEach(function (s, i) { who[i][1] = s; });
   roller.addEventListener("click", function () {
     var w = who[at++ % who.length];
     yell.querySelector("b").textContent = w[1];
     yell.querySelector("img").src = base + "img/face/" + w[0] + ".webp";
     yell.hidden = false;
+    // 右の端では、声の吹き出しが画面からはみ出さないよう左へ寄せる
+    var b = yell.querySelector("b"), end = roller.getBoundingClientRect().left + yell.offsetLeft + b.offsetLeft + b.offsetWidth;
+    b.style.translate = Math.min(0, root.clientWidth - 8 - end) + "px";
     roller.classList.remove("jump"); void roller.offsetWidth; roller.classList.add("jump");
   });
   roller.addEventListener("animationend", function (e) { if (e.animationName === "jump") { roller.classList.remove("jump"); yell.hidden = true; } });

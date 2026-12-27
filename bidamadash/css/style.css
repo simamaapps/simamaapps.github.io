@@ -97,11 +97,15 @@ h1, h2, h3, p { margin: 0; }
 
 /* 24のステージ */
 .stages h2 { padding: 0 20px; }
-.strip { display: flex; height: 460px; margin: 0 -5%; border-block: 8px solid #fff; overflow: hidden; }
-.strip figure { flex: 1; min-width: 0; margin: 0; position: relative; overflow: hidden; transform: skewX(-8deg); border-left: 6px solid #fff; transition: flex-grow .4s cubic-bezier(.2, .8, .2, 1); }
-.strip figure::before { content: ""; position: absolute; inset: 0 -70px; background: var(--t) center 45% / cover; transform: skewX(8deg); filter: brightness(1.1) saturate(1.2); }
-.strip figure:hover { flex-grow: 1.9; }
-.strip figcaption { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%) skewX(8deg); white-space: nowrap; background: var(--ink); color: #fff; font-weight: 900; padding: 5px 16px; border-radius: 99px; }
+/* 24ステージを、ゲームの順番どおりに全部並べる(絵は design/video/source/site/stages24.gd.txt で撮ったもの) */
+.stage-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; width: min(1240px, 94%); margin: 0 auto; }
+.stage-grid figure { position: relative; margin: 0; aspect-ratio: 480 / 352; border: 5px solid #fff; border-radius: 16px; box-shadow: 0 0 0 4px var(--ink); overflow: hidden; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+.js .stage-grid figure { opacity: 0; }
+.js .stage-grid.in figure { opacity: 1; animation: stage-in .38s var(--spring) backwards; animation-delay: calc(var(--n) * 60ms); }
+@keyframes stage-in { from { opacity: 0; scale: .2; } 35% { opacity: 1; } to { opacity: 1; scale: 1; } }
+.stage-grid figure:hover { transform: scale(1.12) rotate(-1.5deg); z-index: 1; }
+.stage-grid img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.stage-grid figcaption { position: absolute; inset: auto 0 0; padding: 4px 4px 5px; background: rgb(10 18 56 / .82); color: #fff; font-weight: 900; font-size: .8rem; line-height: 1.2; text-align: center; }
 .note { margin-top: 30px; color: #fff; font-weight: 900; font-size: 1.15rem; text-align: center; max-width: 820px; text-shadow: 0 0 10px var(--ink), 0 2px 4px var(--ink), 0 0 3px var(--ink); }
 
 /* まだまだあるよ */
@@ -167,18 +171,16 @@ h1, h2, h3, p { margin: 0; }
   .say h2 { font-size: clamp(1.8rem, 8.6vw, 3rem); margin-bottom: 16px; }
   .a1, .a3 { right: -58px; } .a2 { left: -58px; }
   .crowd { gap: 10px 10px; }
-  .strip { margin: 0; height: 380px; overflow-x: auto; scroll-snap-type: x proximity; }
-  .strip figure { flex: 0 0 52vw; scroll-snap-align: center; transform: none; border-left-width: 5px; }
-  .strip figure::before, .strip figure:hover::before { transform: none; inset: 0; }
-  .strip figcaption { transform: translateX(-50%); }
+  .stage-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+  .stage-grid figure { border-width: 3px; border-radius: 10px; box-shadow: 0 0 0 3px var(--ink); }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .city { height: 300px; } .city img { width: 46%; bottom: -70px; } .cl { left: -2%; } .cr { right: -2%; }
   .roller { width: 50px; height: 50px; }
 }
+@media (max-width: 600px) { .stage-grid figcaption { position: absolute; inset: auto; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); } } /* 小さい画面は絵だけ(名前は読み上げ用に残す) */
 @media (max-width: 480px) { .card { grid-template-columns: 128px minmax(0, 1fr); } .card > div { padding: 16px; } .card h3 { font-size: 1.2rem; } .card p { font-size: .92rem; } .secret .q { font-size: 6.5rem; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } .roller { display: none; } }
 .city img { filter: brightness(1.28) saturate(1.1); }
-@media (min-width: 901px) { .strip figure:first-child { flex-grow: 1.25; } .strip figure:first-child figcaption { left: 60%; } }
 
 /* このゲームの主役のひとこと「どこまで行ける？」: 流れる線の入った赤い帯に、はずむ大きな文字 */
 .far { position: relative; z-index: 1; width: max-content; max-width: 100%; margin: 26px 0 30px; padding: 10px 40px 12px 30px; rotate: -3deg; font-family: "M PLUS Rounded 1c", "Zen Maru Gothic", sans-serif; font-weight: 900; line-height: 1.15; }
@@ -227,8 +229,6 @@ h1, h2, h3, p { margin: 0; }
 .t-cherry { --t: url(../img/town/07_cherry.webp); }
 .t-ohashi-dusk { --t: url(../img/town/08_ohashi_dusk.webp); }
 .t-ruins-temple-night { --t: url(../img/town/04_ruins_temple_night.webp); }
-.t-europe-fountain { --t: url(../img/town/06_europe_fountain.webp); }
-.t-ruins-gate { --t: url(../img/town/03_ruins_gate.webp); }
 /* 英語のページ: 単語の間をあけ、長い文が収まる大きさにする */
 .far b { display: flex; font-weight: inherit; }
 :lang(en) .far .go { flex-wrap: wrap; column-gap: .28em; font-size: clamp(2rem, 4.1vw, 3.3rem); }
@@ -236,7 +236,6 @@ h1, h2, h3, p { margin: 0; }
 :lang(en) .far em:last-child b:last-child i:last-child { font-size: 1.2em; line-height: .95; color: #fff; }
 :lang(en) :is(h1, h2, h3, p) { text-wrap: balance; }
 :lang(en) .note { max-width: 900px; }
-@media (min-width: 901px) { :lang(en) .strip figure:first-child { flex-grow: 1.5; } :lang(en) .strip figure:first-child figcaption { left: 68%; } }
 /* スマホでは「How far / can you go?」の2行にして、大きく見せる */
 .far em { display: flex; column-gap: .28em; font-style: normal; }
 @media (max-width: 900px) { :lang(en) .far .go { display: block; font-size: clamp(2.3rem, 11.4vw, 4.5rem); } }
