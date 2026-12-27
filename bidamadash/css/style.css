@@ -42,6 +42,11 @@ h1, h2, h3, p { margin: 0; }
 .lead { background: #fff; border: var(--line); border-radius: 20px; padding: 8px 20px; font-weight: 900; width: fit-content; }
 .get { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 18px; margin-top: 22px; }
 .soon { display: inline-block; padding: 14px 30px; border-radius: 99px; background: var(--yellow); border: var(--line); font-weight: 900; font-size: 1.2rem; line-height: 1.4; }
+/* 配信開始のあとに出すバッジ。絵柄はさわらず、まわりだけ */
+.badge { display: inline-block; border-radius: 10px; line-height: 0; }
+.badge img { width: auto; height: 64px; transition: transform .2s; }
+.badge:hover img { transform: scale(1.05); }
+.badge:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
 .meta { background: var(--ink); color: #fff; padding: 6px 16px; border-radius: 14px; font-weight: 900; font-size: .85rem; line-height: 1.5; }
 .hero-play { position: relative; }
 .pv { position: relative; aspect-ratio: 9 / 16; transform: rotate(3deg); }
